@@ -1,8 +1,11 @@
 import Phaser from "phaser";
 import type { Agent } from "../../shared/types";
 import { FALLBACK_COLOR, STATION_COLORS } from "./stations";
+import { DEPTH } from "./depth";
+import { AGENT_BODY_RADIUS } from "./sprites/geometry";
 
-const RADIUS = 14;
+/** Single source with the sprite anchoring in sprites/geometry. */
+const RADIUS = AGENT_BODY_RADIUS;
 const STROKE_COLOR = 0x101828;
 const TEXTURE_PREFIX = "agent-body-";
 
@@ -29,7 +32,7 @@ export function createAgentViews(
     // Container so the label follows the body through a tween with no per-frame work.
     views.set(
       agent.id,
-      scene.add.container(agent.position.x, agent.position.y, [body, name]),
+      scene.add.container(agent.position.x, agent.position.y, [body, name]).setDepth(DEPTH.AGENT),
     );
   }
 

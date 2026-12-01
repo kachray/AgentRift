@@ -6,6 +6,8 @@ import { createFloor } from "../render/tiles";
 import { createStations } from "../render/stations";
 import { createAgentViews } from "../render/agents";
 import { createCouncilPanel, type CouncilPanel } from "../render/council-panel";
+import { prepareArt, assertArtLoaded } from "../render/art";
+import { DEPTH } from "../render/depth";
 import { findPath, type Point } from "../pathfinding/grid-path";
 
 /** Calibration knobs, not constants of nature. */
@@ -30,15 +32,21 @@ export class WorldScene extends Phaser.Scene {
   }
 
   create(): void {
-    createFloor(this);
-    createStations(this);
+    prepareArt(this);
+    // A missing texture must not leave a blank field: skip the world render.
+    if (assertArtLoaded(this)) {
+      createFloor(this);
+      createStations(this);
+    }
     this.council = createCouncilPanel(this);
 
-    this.statusText = this.add.text(12, 12, "Disconnected", {
-      fontFamily: "monospace",
-      fontSize: "18px",
-      color: "#ff5555",
-    });
+    this.statusText = this.add
+      .text(12, 12, "Disconnected", {
+        fontFamily: "monospace",
+        fontSize: "18px",
+        color: "#ff5555",
+      })
+      .setDepth(DEPTH.HUD);
 
     this.socket = connectSocket({
       onEvent: (event) => this.handleEvent(event),

@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import type { DebateMessage } from "../../shared/types";
 import { Config } from "../../shared/config";
+import { DEPTH } from "./depth";
 
 /** Calibration knob, not a constant of nature — reveal pacing is the client's job. */
 const REVEAL_INTERVAL_MS = 2500;
@@ -75,7 +76,8 @@ export function createCouncilPanel(scene: Phaser.Scene): CouncilPanel {
         padding: { x: 4, y: 2 },
         wordWrap: { width: PANEL_WIDTH - 8 },
       })
-      .setScrollFactor(0);
+      .setScrollFactor(0)
+      .setDepth(DEPTH.COUNCIL);
     lines.push(line);
     layout();
     return line;
