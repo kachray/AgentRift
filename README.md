@@ -48,8 +48,9 @@ npm test   # Vitest, server-side logic; tests use temp dirs, never server/data/
 
 ## Known limitations
 
-- **Placeholder art.** The tiles and sprites are placeholders, not the original paid
-  tileset the project was designed around.
+- **Hand-authored pixel art.** The floor, station landmarks and meeting plaza are
+  hand-authored, code-defined pixel art (`client/render/sprites/`); agent bodies are
+  still procedural circles.
 - **Simulated demo agents.** The five agents are scripted demos with no real Claude Code
   session hookup.
 - **CORS is hardcoded to localhost.** `server/index.ts` allowlists only
